@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arraiá da Anna Clara</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+background: linear-gradient(#fff7ed, #ffe4ec);
+text-align:center;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+background:#d7a6b3;
+color:white;
+padding:25px;
+font-size:26px;
+font-weight:bold;
+}
+
+/* SECTIONS */
+section{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:18px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* BOTÃO */
+.btn{
+display:inline-block;
+padding:12px 18px;
+background:#b46b7a;
+color:white;
+border-radius:12px;
+text-decoration:none;
+margin-top:10px;
+}
+
+/* WHATSAPP FIXO */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:14px 16px;
+border-radius:50px;
+font-size:14px;
+text-decoration:none;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* CARROSSEL */
+.carousel{
+display:flex;
+overflow-x:auto;
+gap:10px;
+scroll-snap-type:x mandatory;
+padding:10px;
+}
+
+.carousel img{
+width:85%;
+border-radius:15px;
+scroll-snap-align:center;
+flex-shrink:0;
+}
+
+/* CONFETES */
+.confete{
+position:fixed;
+width:10px;
+height:10px;
+background:pink;
+top:-10px;
+animation: cair linear infinite;
+}
+
+@keyframes cair{
+to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* TEXTO */
+h2{color:#b46b7a}
+</style>
+</head>
+
+<body>
+
+<header>🌾 Arraiá da Anna Clara 🌸</header>
+
+<!-- MÚSICA (pode não tocar automático em alguns celulares) -->
+<audio controls autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b8f6b4c6.mp3?filename=happy-birthday-to-you-piano-110397.mp3">
+</audio>
+
+<!-- CONTADOR -->
+<section>
+<h2>⏳ Contagem Regressiva</h2>
+<p id="contador"></p>
+</section>
+
+<!-- AMOR -->
+<section>
+<h2>💖 Nosso amor por ela</h2>
+<p>
+Anna Clara é um presente de Deus, uma menina guerreira, cheia de luz e alegria.
+Celebramos sua vida com amor, junto com seu irmão 💕
+</p>
+</section>
+
+<!-- INFORMAÇÕES -->
+<section>
+<h2>📅 Informações</h2>
+<p>📍 Ananindeua - PA</p>
+<p>🕒 Em breve</p>
+</section>
+
+<!-- MAPA -->
+<section>
+<h2>📍 Como chegar</h2>
+<a class="btn" href="https://www.google.com/maps" target="_blank">Abrir no Google Maps</a>
+</section>
+
+<!-- CONFIRMAÇÃO -->
+<section>
+<h2>💌 Confirmação de presença</h2>
+<a class="btn" href="https://wa.me/5591999999999?text=Confirmo minha presença no Arraiá da Anna Clara 🎉" target="_blank">
+Confirmar no WhatsApp
+</a>
+</section>
+
+<!-- PRESENTES -->
+<section>
+<h2>🎁 Com carinho</h2>
+<p>
+👗 Roupas: 1 a 3 anos<br>
+🧸 Brinquedos: 1 a 2 anos<br>
+👟 Sapato: 20 ao 22<br><br>
+O mais importante é sua presença 💖
+</p>
+</section>
+
+<!-- GALERIA -->
+<section>
+<h2>📸 Galeria da Anna Clara</h2>
+
+<div class="carousel">
+<img src="https://via.placeholder.com/500x350?text=Foto+1" alt="">
+<img src="https://via.placeholder.com/500x350?text=Foto+2" alt="">
+<img src="https://via.placeholder.com/500x350?text=Foto+3" alt="">
+</div>
+</section>
+
+<!-- CARICATURA -->
+<section>
+<h2>🎨 Caricatura</h2>
+<img src="https://via.placeholder.com/400x400?text=Caricatura+da+Anna+Clara" style="width:85%;border-radius:15px;">
+</section>
+
+<!-- WHATSAPP FIXO -->
+<a class="whatsapp" href="https://wa.me/5591999999999" target="_blank">
+💬 WhatsApp
+</a>
+
+<script>
+
+/* CONTADOR */
+var dataFesta = new Date("2026-07-20T00:00:00").getTime();
+
+setInterval(function(){
+var agora = new Date().getTime();
+var distancia = dataFesta - agora;
+
+var dias = Math.floor(distancia / (1000*60*60*24));
+
+document.getElementById("contador").innerHTML =
+dias + " dias restantes 🎉";
+},1000);
+
+/* CONFETES */
+for(let i=0;i<40;i++){
+let c = document.createElement("div");
+c.className="confete";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#ffb6c1","#ffd700","#87cefa","#98fb98"][Math.floor(Math.random()*4)];
+c.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(c);
+}
+
+</script>
+
+</body>
+</html>
